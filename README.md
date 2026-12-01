@@ -1,261 +1,85 @@
-# KDE Global Menu
+# Platinum Global Menu
 
-<p align="center">
-  <strong>A native KDE Plasma 6 Global Menu applet with a useful desktop fallback.</strong>
-</p>
+This is a global menu widget for KDE Plasma 6. It puts the current app's menus in your panel. If the app doesn't have any, or you're on the desktop, you get a basic desktop menu instead of an empty bar.
 
-<p align="center">
-  <a href="https://github.com/ChathurangaBW/global-menu-KDE/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/ChathurangaBW/global-menu-KDE/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="KDE Plasma 6" src="https://img.shields.io/badge/KDE%20Plasma-6-1d99f3">
-  <img alt="Qt 6" src="https://img.shields.io/badge/Qt-6-41cd52">
-  <img alt="C++ 20" src="https://img.shields.io/badge/C%2B%2B-20-00599C">
-  <img alt="GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-4c1">
-</p>
+It's the menu bar from my [Mac OS 9 theme](https://github.com/orlfman/macos9-theme), but you don't need the theme to use it. It should pick up whatever Plasma style you have.
 
-<p align="center">
-  <a href="https://github.com/ChathurangaBW/global-menu-KDE/blob/main/docs/screenshots/full-desktop.png">
-    <img src="docs/screenshots/full-desktop.png" alt="KDE Plasma desktop with the KDE Global Menu fallback open" width="100%">
-  </a>
-</p>
+## Why this exists
 
-<p align="center">
-  <em>Click the screenshot to open the full-size image.</em>
-</p>
+This started with [KDE Global Menu](https://github.com/ChathurangaBW/global-menu-KDE) by ChathurangaBW, which is KDE's own Global Menu plus that desktop menu. I really liked the idea and used version 1.1.3 for my theme.
 
-> **One panel. Native KDE behavior. One useful fallback.**
->
-> When the active application exports a menu, KDE Global Menu shows its real application menu. When no compatible menu is available, the applet automatically switches to a practical desktop menu.
+Then I kept running into a really annoying bug. I'd open a menu, close it, and the next time I clicked it, it would light up but nothing would open. It happened all the time.
 
-## Quick navigation
+The short version is that when a menu closed, its heading could get left pointing at an empty popup. Fixing that turned up a bunch of other bugs, so now the menu has its own repo. Some came from the fork, some were already in KDE's code, and a few came from my own changes.
 
-- [Overview](#overview)
-- [Screenshots](#screenshots)
-- [Desktop fallback](#desktop-fallback)
-- [Installation](#installation)
-- [Architecture](#architecture)
-- [Build from source](#build-from-source)
-- [Quality assurance](#quality-assurance)
-- [Documentation](#documentation)
+## What's different
 
-## Overview
+- You can open the same app menu more than once. Yeah, that was the big one.
+- The bar shouldn't get stuck when a menu is empty.
+- Opening or closing another window won't close the menu you're using.
+- Slow menus say "Loading…" until they're ready.
+- Search finds things like "Paste" even when there's a keyboard shortcut letter in the middle of the word. It shows up to 50 results, so type a bit more if you don't see what you want. Search only shows up on Wayland.
+- Search and moving between long menus are a lot faster.
+- Menu items don't hang on to old icons, shortcuts or settings after an app changes them.
 
-KDE Global Menu extends Plasma's native Global Menu applet without replacing its normal behavior. It stays inside your existing Plasma panel and adds a desktop fallback for the otherwise empty state.
+There's a longer list in the [changelog](CHANGELOG.md).
 
-| Plasma state | What KDE Global Menu displays |
-| --- | --- |
-| Desktop or no exported application menu | `File · Edit · View · Go · Tools · Settings · Help` |
-| Dolphin, Kate, KWrite, or another compatible app is active | The application's real KDE global menu |
-| The application closes or stops exporting its menu | The desktop fallback returns automatically |
+You might still see the desktop menu for a moment when you switch apps. I'm fine with that for now.
 
-The project does **not** create a second panel, Apple-style system bar, clock, search interface, workspace control, or status area. KDE's existing panel layout and native Global Menu interaction model remain intact.
+## Before you install it
 
-## Screenshots
+I use CachyOS with Plasma 6.8.3 on Wayland, so that's what this was built for. You need at least Plasma 6.5, but I haven't tried older versions or other distros.
 
-The full desktop preview is shown at the top of this page. The interactive panel-state diagram below shows how KDE Global Menu switches between a real application menu and the desktop fallback.
+Most of the testing for the latest fixes was automated, so there could still be bugs. I used AI coding tools to track down and fix a lot of this, and to check the fixes.
 
-### Panel states
+**Already using my Mac OS 9 theme? You don't need this.** The theme comes with the same widget, and they both use the same ID, so don't install both.
 
-<p align="center">
-  <a href="https://github.com/ChathurangaBW/global-menu-KDE/blob/main/docs/screenshots/panel-states.svg">
-    <img src="docs/screenshots/panel-states.svg" alt="KDE Global Menu switching between the desktop fallback and a Dolphin application menu" width="100%">
-  </a>
-</p>
+## Install
 
-<p align="center"><em>Click the diagram to open the original SVG.</em></p>
-
-### Desktop File menu
-
-<p align="center">
-  <a href="https://github.com/ChathurangaBW/global-menu-KDE/blob/main/docs/screenshots/desktop-file-menu.svg">
-    <img src="docs/screenshots/desktop-file-menu.svg" alt="KDE Global Menu desktop File menu and Create New submenu" width="82%">
-  </a>
-</p>
-
-## Desktop fallback
-
-The fallback appears only when no compatible application menu is available.
-
-| Menu | Desktop actions |
-| --- | --- |
-| **File** | Create New, Restart Plasma Shell, Close Window, Force Quit Window, Lock Screen, logout prompt, default browser |
-| **Edit** | Clipboard History, Desktop and Wallpaper, Display Configuration |
-| **View** | Peek at Desktop, Restore Windows, Overview, Activities |
-| **Go** | Home, Documents, Downloads, Trash, Root Filesystem, Network, Recent Locations |
-| **Tools** | Find Files, Run Command, Terminal, System Monitor, disk usage, Partition Manager |
-| **Settings** | System Settings, Power Management, Date and Time, Region and Language, Bluetooth |
-| **Help** | KDE Help Center, project documentation and issues, KDE community |
-
-Important behavior:
-
-- **Create New** safely supports folders, text files, HTML files, URL links, links to existing files or directories, and application launchers.
-- **Restart Plasma Shell** asks for confirmation and uses Plasma's systemd user service when available.
-- **Close Window** requests a normal close for the active window.
-- **Force Quit Window…** asks for confirmation before starting KWin's force-close action.
-- Optional actions are disabled when their required executable or active-window capability is unavailable.
-- As soon as a real application menu appears, KDE's normal dbusmenu-backed application menu replaces the fallback.
-- Translations follow the user's existing desktop locale automatically through KDE's normal locale settings. There is no separate language selector to configure.
-
-Desktop Undo, desktop icon arrangement, and desktop Edit Mode are intentionally not exposed because Plasma 6 does not provide stable public interfaces for those desktop-containment actions from a panel applet.
-
-## Installation
-
-### Recommended: portable source installer
-
-KDE Global Menu includes a portable Plasma 6 source installer. It requires **Plasma 6.5 or newer**, compiles the applet against the Qt, KDE Frameworks, and Plasma ABI installed on your system, runs the tests, audits the resulting plugin, and installs it into KDE's normal system plugin path under `/usr`.
-
-Run the installer as your normal desktop user. **Do not prefix it with `sudo`.** It requests elevation only when dependencies or the final system installation require it.
+On Arch or CachyOS, install what you need to build it:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ChathurangaBW/global-menu-KDE/main/install.sh | bash
+sudo pacman -S --needed base-devel git cmake ninja extra-cmake-modules gettext qt6-base qt6-declarative kconfig ki18n kwindowsystem libplasma plasma-workspace
 ```
 
-To inspect the source before installation:
+On other distros, you'll need the same things, including the development packages.
+
+Then download, build and install it:
 
 ```bash
-git clone https://github.com/ChathurangaBW/global-menu-KDE.git
-cd global-menu-KDE
-bash ./install.sh
+git clone https://github.com/orlfman/platinum-global-menu.git
+cd platinum-global-menu
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF
+cmake --build build
+sudo cmake --install build
 ```
 
-The installer recognizes build dependencies for `apt`, `dnf`, `pacman`, and `zypper`. Run `bash ./install.sh --check` for a read-only runtime/tool preflight. On another Plasma 6 distribution, install the Qt 6, KF6, Plasma 6.5+, and gettext development dependencies yourself, then run:
+Log out and back in. Right click your panel, go into edit mode, and add **Platinum Global Menu**. If you already have another global menu on the panel, remove it first.
+
+Keep the `build` folder. You'll need it if you want to uninstall this later. After a big Plasma update, you may need to build and install it again.
+
+## Uninstall
+
+Remove the widget from your panel, then run this from the `platinum-global-menu` folder:
 
 ```bash
-bash ./install.sh --no-deps
+sudo xargs -d '\n' rm -v < build/install_manifest.txt
 ```
 
-The installer requires KDE Plasma 6. It does not use a user-local `QT_PLUGIN_PATH` workaround and does not create a second panel.
+Log out and back in, and you're done.
 
-After the first binary-plugin installation, log out of Plasma and back in once. Then open **Edit Mode → Add Widgets**, search for **KDE Global Menu**, and drag it into your existing panel.
+## Found a bug?
 
-### Native release packages
+Please [open an issue here](https://github.com/orlfman/platinum-global-menu/issues) and tell me which app you were using, your Plasma version and how to make it happen. A screen recording helps a lot. That's how the first bug got figured out.
 
-Validated [GitHub Releases](https://github.com/ChathurangaBW/global-menu-KDE/releases) provide packages for supported distribution families:
+The links in the desktop menu's Help menu still go to the original project. Please don't report bugs in my version there.
 
-- `.deb` for compatible Debian, Ubuntu, and KDE neon systems
-- `.rpm` for Fedora and compatible RPM systems
-- `.pkg.tar.zst` and `PKGBUILD` for Arch Linux and AUR workflows
-- `.tar.gz` for source builds on other Plasma 6 distributions
+## Thanks
 
-Native packages are architecture- and ABI-specific. Select the package matching both your distribution family and CPU architecture. On rolling, unstable, or otherwise ABI-mismatched Plasma installations, use the source installer so the plugin is compiled against your installed Plasma libraries.
+Thanks to ChathurangaBW for the original project and the desktop menu, and to the KDE developers for the global menu it's built on. The code that reads app menus came from Canonical's dbusmenu-qt.
 
-The fallback and Wayland menu search use the current `LANG`, `LC_MESSAGES`, and KDE locale configuration. Translation catalogs are installed with the applet; when a catalog is unavailable, KDE safely falls back to English.
+This isn't an official KDE project.
 
-For dependency details, manual installation, upgrades, and legacy cleanup, see **[docs/INSTALL.md](docs/INSTALL.md)**.
+## License
 
-### Uninstall
-
-Every CLI installation stores its exact CMake install manifest and installs a small uninstaller:
-
-```bash
-global-menu-kde-uninstall
-```
-
-If you still have the source checkout, you can also run:
-
-```bash
-bash ./install.sh --uninstall
-```
-
-## Architecture
-
-```mermaid
-flowchart TD
-    A[Existing Plasma panel] --> B[KDE AppMenuApplet and native QML]
-    B --> C[AppMenuModel]
-    C -->|Application menu exported| D[KDE dbusmenu importer]
-    C -->|No application menu| E[Desktop fallback QMenu]
-    D --> F[Real application headings and actions]
-    E --> G[File · Edit · View · Go · Tools · Settings · Help]
-```
-
-The implementation is based directly on Plasma Workspace's native `applets/appmenu` architecture. KDE's popup and controller behavior, active-window tracking, panel sizing, keyboard handling, hover switching, RTL behavior, and appmenu lifecycle are retained. The project-specific behavior is isolated to the **no-application-menu state**.
-
-Read the detailed design in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
-
-## Build from source
-
-Build locally with the project helper:
-
-```bash
-bash ./scripts/build.sh
-```
-
-To configure, build, and test manually:
-
-```bash
-cmake -S . -B build -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_INSTALL_PREFIX=/usr \
-  -DBUILD_TESTING=ON
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-```
-
-For normal installation, prefer `bash ./install.sh`. It handles the system install, dependency audit, install-manifest persistence, legacy cleanup, and uninstaller consistently.
-
-## Quality assurance
-
-The CI contract checks more than rendering:
-
-- Desktop fallback → real application menu → desktop fallback transitions
-- Real dbusmenu actions and submenus
-- Desktop fallback action dispatch
-- Plasma restart and active-window action behavior
-- Release build and CTest
-- Repeated application-menu lifecycle testing
-- ASan, UBSan, and D-Bus stress testing
-- Staged `/usr` plugin layout and ELF dependency auditing
-- Plasma discovery with `QT_PLUGIN_PATH` unset
-- `plasmawindowed` smoke loading
-- Native package creation, installation, discovery, and uninstallation
-- Arch Linux, Fedora x86_64/aarch64, and Debian amd64/arm64 release jobs
-- Independent Debian testing, Fedora, Rocky/EPEL, Arch, and openSUSE compatibility jobs
-- Automatic locale selection, French catalog coverage, and unsupported-locale English fallback
-- Full/compact popup restoration, safe hover navigation, and LTR/RTL keyboard wrapping
-- Reproducible source archive and checksum generation
-- ShellCheck and Bash syntax validation
-- End-to-end `install.sh --no-deps` installation as a non-root user
-- Persistent uninstall manifest and CLI uninstall verification
-
-Automated headless tests do not replace a real Plasma panel test. See **[docs/QA.md](docs/QA.md)** for the manual desktop matrix.
-
-## Repository layout
-
-```text
-.
-├── install.sh               portable Plasma 6 source installer
-├── src/
-│   ├── appmenuapplet.*      KDE native Global Menu controller
-│   ├── appmenumodel.*       native model and fallback selection
-│   ├── desktopfallback.*    project-specific desktop fallback
-│   ├── main.xml             native Global Menu configuration
-│   └── qml/                 native Global Menu presentation
-├── third_party/
-│   └── libdbusmenuqt/       KDE/Canonical private dbusmenu importer
-├── tests/
-├── scripts/
-│   ├── install-system.sh
-│   └── uninstall-system.sh
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── INSTALL.md
-│   ├── QA.md
-│   └── screenshots/
-└── README.md
-```
-
-## Documentation
-
-- **[Installation and upgrades](docs/INSTALL.md)**
-- **[Architecture](docs/ARCHITECTURE.md)**
-- **[QA validation](docs/QA.md)**
-- **[Panel state switching](docs/screenshots/panel-states.svg)**
-- **[Desktop File menu](docs/screenshots/desktop-file-menu.svg)**
-- **[Latest release](https://github.com/ChathurangaBW/global-menu-KDE/releases/latest)**
-- **[Issue tracker](https://github.com/ChathurangaBW/global-menu-KDE/issues)**
-
-## Upstream and licensing
-
-The native applet portions are derived from KDE Plasma Workspace's Global Menu applet and retain KDE's original SPDX copyright and license declarations. The vendored `libdbusmenuqt` files retain their Canonical/KDE `LGPL-2.0-or-later` declarations. Project-specific fallback code uses `GPL-2.0-or-later`.
-
-See [`LICENSE`](LICENSE) and each source file's SPDX header for the authoritative license terms.
+Different files use different licenses: GPL 2.0 or later, KDE's GPL 2.0 or 3.0 terms, and LGPL 2.0 or later. The license is listed at the top of most source files. See [LICENSE](LICENSE) for more, and the [LICENSES](LICENSES) folder for the full texts.

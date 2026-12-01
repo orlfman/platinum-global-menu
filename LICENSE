@@ -1,4 +1,4 @@
-KDE Global Menu contains code under multiple compatible free-software licenses.
+Platinum Global Menu, based on KDE Global Menu, contains code under multiple compatible free-software licenses.
 
 Project-specific additions, including the desktop fallback menu, use:
 - SPDX-License-Identifier: GPL-2.0-or-later
@@ -15,8 +15,4 @@ its Canonical/KDE license:
 The SPDX identifier in each source file is authoritative for that file. No
 upstream copyright or license notice is removed by this repository.
 
-License texts:
-- https://spdx.org/licenses/GPL-2.0-only.html
-- https://spdx.org/licenses/GPL-2.0-or-later.html
-- https://spdx.org/licenses/GPL-3.0-only.html
-- https://spdx.org/licenses/LGPL-2.0-or-later.html
+The full license texts are in the LICENSES folder.

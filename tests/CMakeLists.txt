@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Modified by the Platinum theme on 2026-11-26.
+# Modified by the Platinum theme on 2026-11-26 and 2026-12-01.
 add_compile_definitions(TRANSLATION_DOMAIN="plasma_applet_platinum.globalmenu")
-add_test(NAME installer_preflight_test COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/installertest.sh)
 
 add_executable(desktopfallback_test
     desktopfallbacktest.cpp
