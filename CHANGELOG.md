@@ -18,6 +18,7 @@ Changes since KDE Global Menu 1.1.3, up to 2026-12-01:
 - Firefox's Bookmarks and History folders no longer close the menu. Firefox renumbers its whole menu when it fills a folder, and the widget now keeps the items it already has instead of rebuilding the bar.
 - Empty folders stay folders and show a greyed out "(Empty)" ("(Vide)" in French) instead of closing right after "Loading…".
 - After Firefox renumbers its menu, only the menus you can see are reloaded. Other folders update when you open or search them, so it doesn't slow down the more folders you open.
+- Fixed a bunch of edge cases found in more audits: menus that could get stuck on old items when Firefox renumbers while they load, Search retrying a broken folder forever, and big menus freezing for seconds when their order changes (now well under a tenth of a second).
 
 ### Known issues
 
