@@ -18,7 +18,7 @@ Changes since KDE Global Menu 1.1.3, up to 2026-12-01:
 
 ### Known issues
 
-- Firefox's Bookmarks and History submenus can close as soon as you open them. Opening some of those folders makes Firefox rebuild its whole menu with new item numbers, and the widget closes the open menu when it rebuilds the bar. Not fixed yet.
+- Firefox's Bookmarks and History submenus can close as soon as you open them. Opening some of those folders makes Firefox rebuild its whole menu with new item numbers, and the widget closes the open menu when it rebuilds the bar. KDE's own Global Menu has the same problem. Not fixed yet.
 - The desktop menu can show for a moment when you switch apps.
 
 The original project's installer, packages, workflows, docs and screenshots aren't included, because they weren't made for this version.

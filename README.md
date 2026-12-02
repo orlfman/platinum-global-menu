@@ -30,7 +30,7 @@ There's a longer list in the [changelog](CHANGELOG.md).
 
 It looks like opening some of those folders makes Firefox rebuild its whole menu bar from scratch, with new item numbers. This widget sees a brand new menu, rebuilds the bar and closes what you had open. I'm working on a fix. Until then, you can get to those folders in Firefox with the bookmarks sidebar (Ctrl+B), the history sidebar (Ctrl+H) or the Library window (Ctrl+Shift+O).
 
-I haven't tried KDE's own Global Menu with this yet, so I don't know if it has the same problem.
+KDE's own Global Menu has the same problem, so switching to it won't help. It actually got a lot more errors from Firefox in my test. That makes it mostly a Firefox thing, but I still want this widget to handle it better.
 
 You might also see the desktop menu for a moment when you switch apps. I'm fine with that for now.
 
