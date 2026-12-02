@@ -24,7 +24,15 @@ The short version is that when a menu closed, its heading could get left pointin
 
 There's a longer list in the [changelog](CHANGELOG.md).
 
-You might still see the desktop menu for a moment when you switch apps. I'm fine with that for now.
+## Known issues
+
+**Firefox's Bookmarks and History submenus close when you open them.** You hover over a folder, see "Loading…" for a split second, and the whole menu closes. Items that aren't folders work fine. It can get bad enough that the bar switches to the desktop menu.
+
+It looks like opening some of those folders makes Firefox rebuild its whole menu bar from scratch, with new item numbers. This widget sees a brand new menu, rebuilds the bar and closes what you had open. I'm working on a fix. Until then, you can get to those folders in Firefox with the bookmarks sidebar (Ctrl+B), the history sidebar (Ctrl+H) or the Library window (Ctrl+Shift+O).
+
+I haven't tried KDE's own Global Menu with this yet, so I don't know if it has the same problem.
+
+You might also see the desktop menu for a moment when you switch apps. I'm fine with that for now.
 
 ## Before you install it
 
