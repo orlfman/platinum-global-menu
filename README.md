@@ -21,18 +21,13 @@ The short version is that when a menu closed, its heading could get left pointin
 - Search finds things like "Paste" even when there's a keyboard shortcut letter in the middle of the word. It shows up to 50 results, so type a bit more if you don't see what you want. Search only shows up on Wayland.
 - Search and moving between long menus are a lot faster.
 - Menu items don't hang on to old icons, shortcuts or settings after an app changes them.
+- Firefox's Bookmarks and History folders stay open now. When you open a folder for the first time, Firefox rebuilds its whole menu with new item numbers. The widget used to see that as a new menu and close everything. Now it recognizes the items it already has and just fills in the folder. KDE's own Global Menu still has this problem.
 
 There's a longer list in the [changelog](CHANGELOG.md).
 
 ## Known issues
 
-**Firefox's Bookmarks and History submenus close when you open them.** You hover over a folder, see "Loading…" for a split second, and the whole menu closes. Items that aren't folders work fine. It can get bad enough that the bar switches to the desktop menu.
-
-It looks like opening some of those folders makes Firefox rebuild its whole menu bar from scratch, with new item numbers. This widget sees a brand new menu, rebuilds the bar and closes what you had open. I'm working on a fix. Until then, you can get to those folders in Firefox with the bookmarks sidebar (Ctrl+B), the history sidebar (Ctrl+H) or the Library window (Ctrl+Shift+O).
-
-KDE's own Global Menu has the same problem, so switching to it won't help. It actually got a lot more errors from Firefox in my test. That makes it mostly a Firefox thing, but I still want this widget to handle it better.
-
-You might also see the desktop menu for a moment when you switch apps. I'm fine with that for now.
+You might see the desktop menu for a moment when you switch apps. I'm fine with that for now.
 
 ## Before you install it
 

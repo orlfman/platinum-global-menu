@@ -15,10 +15,10 @@ Changes since KDE Global Menu 1.1.3, up to 2026-12-01:
 - Moving between long menus is much faster.
 - Go opens folders in a new Dolphin window when Dolphin is the default file manager.
 - The systemd check has a time limit and no longer fills the journal.
+- Firefox's Bookmarks and History folders no longer close the menu. Firefox renumbers its whole menu when it fills a folder, and the widget now keeps the items it already has instead of rebuilding the bar.
 
 ### Known issues
 
-- Firefox's Bookmarks and History submenus can close as soon as you open them. Opening some of those folders makes Firefox rebuild its whole menu with new item numbers, and the widget closes the open menu when it rebuilds the bar. KDE's own Global Menu has the same problem. Not fixed yet.
 - The desktop menu can show for a moment when you switch apps.
 
 The original project's installer, packages, workflows, docs and screenshots aren't included, because they weren't made for this version.
