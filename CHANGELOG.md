@@ -16,6 +16,7 @@ Changes since KDE Global Menu 1.1.3, up to 2026-12-01:
 - Go opens folders in a new Dolphin window when Dolphin is the default file manager.
 - The systemd check has a time limit and no longer fills the journal.
 - Firefox's Bookmarks and History folders no longer close the menu. Firefox renumbers its whole menu when it fills a folder, and the widget now keeps the items it already has instead of rebuilding the bar.
+- Empty folders stay folders and show a greyed out "(Empty)" ("(Vide)" in French) instead of closing right after "Loading…".
 
 ### Known issues
 

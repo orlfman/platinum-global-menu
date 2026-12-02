@@ -22,6 +22,7 @@ The short version is that when a menu closed, its heading could get left pointin
 - Search and moving between long menus are a lot faster.
 - Menu items don't hang on to old icons, shortcuts or settings after an app changes them.
 - Firefox's Bookmarks and History folders stay open now. When you open a folder for the first time, Firefox rebuilds its whole menu with new item numbers. The widget used to see that as a new menu and close everything. Now it recognizes the items it already has and just fills in the folder. KDE's own Global Menu still has this problem.
+- Empty folders keep their arrow and show a greyed out "(Empty)" instead of flashing "Loading…" and closing. That includes Firefox's Recently Closed Tabs and Windows when there's nothing in them.
 
 There's a longer list in the [changelog](CHANGELOG.md).
 
